@@ -4,12 +4,12 @@ Reach handles sensitive information (health, medication, location of a person wh
 the feedback to state exactly what is stored, where, and for how long.
 
 ## What is stored
-| Data | Where | Retention |
-|---|---|---|
-| Check-in times and answers | Browser `localStorage` | Cleared by the user, or automatically after 30 days |
-| Medication names and times | Browser `localStorage` | Until the caretaker deletes them |
-| Meal log | Browser `localStorage` | 30 days |
-| Medication photo (optional) | Device only, never uploaded | Deleted after 24 hours |
+| Data | Where | Retention today (built) | Retention target (planned, not yet built) |
+|---|---|---|---|
+| Check-in times and answers | Browser `localStorage` | Kept until the user clears the browser data or presses Reset | Auto-delete after 30 days |
+| Medication names and times | Browser `localStorage` | Until the caretaker deletes them or presses Reset | Same |
+| Meal log | Browser `localStorage` | Kept until browser data is cleared or Reset | Auto-delete after 30 days |
+| Medication photo | Not implemented | No photos are captured or stored | Device only, never uploaded, deleted after 24 hours |
 
 ## What is not stored
 - No accounts, passwords, email addresses, or phone numbers in the demo.
