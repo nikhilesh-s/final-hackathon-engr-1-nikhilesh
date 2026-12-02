@@ -16,7 +16,7 @@ Rules every screen must follow. Each rule is cited in the report.
 | Instagram as a case study | Simple icon vocabulary, strong visual hierarchy, instant feedback on a tap |
 
 ## Visual
-- Base font 20 px, headings 28 px or larger, system font stack, no thin weights.
+- Base font 20 px, headings 28 px or larger, Plus Jakarta Sans (weights 600-800 for headings), no thin weights.
 - Calm palette: soft blue and green with a warm red used only for alerts. No highly saturated colors.
 - Light theme default, with a higher-contrast option.
 - Status colors are never the only signal; each carries text ("All good", "Check on them", "Urgent").

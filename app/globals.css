@@ -1,27 +1,149 @@
 @import "tailwindcss";
 
+/* Reach design tokens. Every text/background pair is checked in scripts/contrast.mjs. */
 :root {
-  --background: #f6f9fb;
-  --foreground: #1b2733;
+  --page: #fbf8f3; /* warm off-white page */
+  --surface: #ffffff;
+  --sunken: #f3eee6; /* inputs, quiet chips */
+  --line: #e9e2d7; /* hairlines */
+  --ink: #14262b; /* primary text, dark pills */
+  --ink-raised: #2c3c40; /* controls on the dark demo bar */
+  --ink-mist: #c9d6d4; /* secondary text on dark */
+  --ink-soft: #3d5257; /* secondary text, 5.2:1 or better on every pastel */
+  --peach: #ffc293; /* brand hero pastel */
+  --peach-soft: #ffe6d2;
+  --mint: #a4e3c7; /* brand hero pastel */
+  --mint-soft: #ddf4ea;
+  --sky: #c9e4f2; /* medicine */
+  --butter: #f8e3a3; /* meals */
+  --teal: #1f5a55; /* primary pill, white text 7.9:1 */
+  --alert: #a8322a; /* urgent only, white text 6.7:1 */
+  --alert-soft: #fbdcd6;
+  --alert-ink: #7a1f17;
+  --shadow-soft: 0 1px 2px rgb(20 38 43 / 0.04), 0 12px 32px -12px rgb(20 38 43 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(20 38 43 / 0.05), 0 28px 60px -20px rgb(20 38 43 / 0.28);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-mist: var(--ink-mist);
+  --color-peach: var(--peach);
+  --color-peach-soft: var(--peach-soft);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-sky: var(--sky);
+  --color-butter: var(--butter);
+  --color-teal: var(--teal);
+  --color-alert: var(--alert);
+  --color-alert-soft: var(--alert-soft);
+  --color-alert-ink: var(--alert-ink);
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
 }
 
 html {
-  font-size: 20px;
+  font-size: 20px; /* DESIGN.md: 20px base; all sizes are rem so browser text scaling still works */
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
   line-height: 1.5;
+  font-feature-settings: "ss01", "cv11";
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+input {
+  caret-color: var(--teal);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 :focus-visible {
-  outline: 3px solid #1d4ed8;
-  outline-offset: 2px;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Motion: press feedback, one entrance, a toast pop, and a soft pulse on unacknowledged alerts. */
+.press {
+  transition: transform 160ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .press:hover {
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+.rise {
+  animation: rise 560ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+.pop {
+  animation: pop 320ms var(--ease-out) both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+}
+
+.pulse-alert {
+  animation: pulse-alert 2.2s ease-out infinite;
+}
+@keyframes pulse-alert {
+  0% {
+    box-shadow: 0 0 0 0 rgb(168 50 42 / 0.35), var(--shadow-soft);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(168 50 42 / 0), var(--shadow-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .pop,
+  .pulse-alert {
+    animation: none;
+  }
+  .press,
+  .press:active {
+    transition: none;
+    transform: none;
+  }
 }
