@@ -14,7 +14,7 @@ Numbered so the report can cite them.
 8. **Three concepts** for the report: (C1) Telegram check-in bot with a human follow-up, (C2) web app with
    senior and caretaker views (selected), (C3) wearable or sensor device.
 
-## Draft decision matrix (scores are drafts; the team confirms before the report)
+## Decision matrix (LOCKED by Nik, Dec 1: reuse as-is in the report)
 | Criterion | Weight | C1 Bot | C1 wtd | C2 Web app | C2 wtd | C3 Wearable | C3 wtd |
 |---|---|---|---|---|---|---|---|
 | Accessibility for seniors | 0.25 | 5 | 1.25 | 8 | 2.00 | 6 | 1.50 |
@@ -24,3 +24,8 @@ Numbered so the report can cite them.
 | Ease of demonstration | 0.10 | 5 | 0.50 | 9 | 0.90 | 3 | 0.30 |
 | Privacy | 0.10 | 4 | 0.40 | 8 | 0.80 | 4 | 0.40 |
 | **Total** | 1.00 | | 5.70 | | 8.85 | | 3.85 |
+
+9. **Report must include a full Stanford d.school section** (Empathize, Define, Ideate, Prototype, Test), stating
+   concretely how the team followed each step, with the artifacts produced at each step (proto-personas,
+   point-of-view statement, How Might We questions, brainstorm, wireframes, usability test). Proto-personas
+   are labeled as assumptions until real interviews happen.
