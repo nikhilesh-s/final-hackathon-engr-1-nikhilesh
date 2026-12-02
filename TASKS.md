@@ -2,7 +2,7 @@
 - [x] Phase 0: repo created
 - [x] Phase 1: PRODUCT_SPEC.md, DECISIONS.md, DESIGN.md, PRIVACY.md
 - [x] Phase 2: app build (senior, caretaker, demo, escalation, tests)
-- [ ] Phase 3: tests + deploy
+- [x] Phase 3: tests + deploy (live at reach-engr1-nikhilesh.vercel.app)
 - [ ] Phase 4: report + video
 
 ## Report requirements (locked)
